@@ -171,9 +171,9 @@ if(mq&&mq.addEventListener)mq.addEventListener('change',function(e){if(!saved())
 <li role="option" data-v="23H2" aria-selected="false">23H2</li>
 </ul>
 </div>
-<a class="btn p" id="iso" href="#" target="_blank" rel="noopener noreferrer">Download Exon11.iso</a>
+<a class="btn p" id="iso" href="#" rel="noopener">Download Exon11.iso</a>
 </div>
-<div class="row2"><a class="btn o" id="builder" href="#" target="_blank" rel="noopener noreferrer">Download Exon11 Builder <span class="ver">v3.7.7</span></a><a class="btn g" id="sf" href="https://sourceforge.net/projects/exon11/" target="_blank" rel="noopener">All files on SourceForge</a><button type="button" class="btn g" id="share">Copy link</button></div>
+<div class="row2"><a class="btn o" id="builder" href="#" rel="noopener">Download Exon11 Builder <span class="ver">v3.7.7</span></a><a class="btn g" id="sf" href="https://sourceforge.net/projects/exon11/" target="_blank" rel="noopener">All files on SourceForge</a><button type="button" class="btn g" id="share">Copy link</button></div>
 <p class="hint" id="hint"></p>
 <div class="meta" id="meta" hidden><span class="k">SHA-256</span><code id="sha"></code><button type="button" class="cp" id="cp">Copy</button><span id="size"></span></div>
 <p class="hint" id="osnote" hidden>The builder runs on Windows. You can still download the ISO from any device.</p>
@@ -234,13 +234,7 @@ upd();
 var $=function(i){return document.getElementById(i)},t=$('toast'),tm;
 function toast(m){t.textContent=m;t.classList.add('on');clearTimeout(tm);tm=setTimeout(function(){t.classList.remove('on')},2600)}
 /* download feedback */
-['iso','builder'].forEach(function(id){var el=$(id);el.addEventListener('click',function(e){
-if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button>0)return;
-e.preventDefault();
-/* start the download in a hidden frame so the visitor never leaves this page */
-var f=document.createElement('iframe');f.hidden=true;f.setAttribute('aria-hidden','true');f.src=el.href;document.body.appendChild(f);
-setTimeout(function(){if(f.parentNode)f.parentNode.removeChild(f)},120000);
-toast('Download starting\u2026 if nothing happens, use \u201cAll files on SourceForge\u201d')})});
+['iso','builder'].forEach(function(id){$(id).addEventListener('click',function(){toast('Download starting\u2026')})});
 /* copy link to the selected version */
 $('share').addEventListener('click',function(){var u=location.href;
 function ok(){toast('Link copied')}

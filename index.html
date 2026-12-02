@@ -197,11 +197,11 @@ if(mq&&mq.addEventListener)mq.addEventListener('change',function(e){if(!saved())
 /* Optional per-version details. Fill in sha256 and size to show them; leave "" to hide. */
 var INFO={"23H2":{sha256:"",size:""},"24H2":{sha256:"",size:""},"25H2":{sha256:"",size:""},"26H2":{sha256:"",size:""}};
 var ISO={
-"23H2":"https://sourceforge.net/projects/exon11/files/Exon11_23H2.iso/download",
-"24H2":"https://sourceforge.net/projects/exon11/files/Exon11_24H2.iso/download",
-"25H2":"https://sourceforge.net/projects/exon11/files/Exon11_25H2.iso/download",
-"26H2":"https://sourceforge.net/projects/exon11/files/Exon11_26H2.iso/download"};
-var BUILDER="https://sourceforge.net/projects/exon11/files/Exon11_BuilderV3.7.7.7z/download";
+"23H2":"https://downloads.sourceforge.net/project/exon11/Exon11_23H2.iso",
+"24H2":"https://downloads.sourceforge.net/project/exon11/Exon11_24H2.iso",
+"25H2":"https://downloads.sourceforge.net/project/exon11/Exon11_25H2.iso",
+"26H2":"https://downloads.sourceforge.net/project/exon11/Exon11_26H2.iso"};
+var BUILDER="https://downloads.sourceforge.net/project/exon11/Exon11_BuilderV3.7.7.7z";
 var dd=document.getElementById('dd'),btn=document.getElementById('ddBtn'),menu=document.getElementById('ddMenu'),val=document.getElementById('ddVal'),
 a=document.getElementById('iso'),h=document.getElementById('hint'),items=[].slice.call(menu.children),cur='26H2',act=0,VKEY='exon11-version';
 var meta=document.getElementById('meta'),sha=document.getElementById('sha'),sz=document.getElementById('size'),cp=document.getElementById('cp');
@@ -234,7 +234,13 @@ upd();
 var $=function(i){return document.getElementById(i)},t=$('toast'),tm;
 function toast(m){t.textContent=m;t.classList.add('on');clearTimeout(tm);tm=setTimeout(function(){t.classList.remove('on')},2600)}
 /* download feedback */
-['iso','builder'].forEach(function(id){$(id).addEventListener('click',function(){toast('Opening SourceForge in a new tab')})});
+['iso','builder'].forEach(function(id){var el=$(id);el.addEventListener('click',function(e){
+if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button>0)return;
+e.preventDefault();
+/* start the download in a hidden frame so the visitor never leaves this page */
+var f=document.createElement('iframe');f.hidden=true;f.setAttribute('aria-hidden','true');f.src=el.href;document.body.appendChild(f);
+setTimeout(function(){if(f.parentNode)f.parentNode.removeChild(f)},120000);
+toast('Download starting\u2026 if nothing happens, use \u201cAll files on SourceForge\u201d')})});
 /* copy link to the selected version */
 $('share').addEventListener('click',function(){var u=location.href;
 function ok(){toast('Link copied')}

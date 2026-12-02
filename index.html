@@ -171,9 +171,9 @@ if(mq&&mq.addEventListener)mq.addEventListener('change',function(e){if(!saved())
 <li role="option" data-v="23H2" aria-selected="false">23H2</li>
 </ul>
 </div>
-<a class="btn p" id="iso" href="#" rel="noopener">Download Exon11.iso</a>
+<a class="btn p" id="iso" href="#" target="_blank" rel="noopener noreferrer">Download Exon11.iso</a>
 </div>
-<div class="row2"><a class="btn o" id="builder" href="#" rel="noopener">Download Exon11 Builder <span class="ver">v3.7.7</span></a><a class="btn g" id="sf" href="https://sourceforge.net/projects/exon11/" target="_blank" rel="noopener">All files on SourceForge</a><button type="button" class="btn g" id="share">Copy link</button></div>
+<div class="row2"><a class="btn o" id="builder" href="#" target="_blank" rel="noopener noreferrer">Download Exon11 Builder <span class="ver">v3.7.7</span></a><a class="btn g" id="sf" href="https://sourceforge.net/projects/exon11/" target="_blank" rel="noopener">All files on SourceForge</a><button type="button" class="btn g" id="share">Copy link</button></div>
 <p class="hint" id="hint"></p>
 <div class="meta" id="meta" hidden><span class="k">SHA-256</span><code id="sha"></code><button type="button" class="cp" id="cp">Copy</button><span id="size"></span></div>
 <p class="hint" id="osnote" hidden>The builder runs on Windows. You can still download the ISO from any device.</p>
@@ -211,8 +211,8 @@ if(!/Windows/i.test(navigator.userAgent||''))document.getElementById('osnote').h
 function showMeta(){var i=INFO[cur]||{};meta.hidden=!(i.sha256||i.size);sha.textContent=i.sha256||'';sha.hidden=!i.sha256;cp.hidden=!i.sha256;sz.textContent=i.size?(i.sha256?'\u00b7 ':'')+i.size:'';meta.firstChild.hidden=!i.sha256}
 cp.addEventListener('click',function(){var t=sha.textContent;function ok(){cp.textContent='Copied';cp.classList.add('done');setTimeout(function(){cp.textContent='Copy';cp.classList.remove('done')},1400)}
 if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,function(){});else{var r=document.createRange();r.selectNode(sha);var g=getSelection();g.removeAllRanges();g.addRange(r);try{document.execCommand('copy');ok()}catch(e){}}});
-var bl=document.getElementById('builder');bl.href=BUILDER;bl.setAttribute('download','Exon11_BuilderV3.7.7.7z');
-function upd(){a.href=ISO[cur];a.setAttribute('download','Exon11_'+cur+'.iso');val.textContent=cur;h.textContent='Exon11 \u00b7 Windows 11 '+cur+' \u00b7 ISO';showMeta();try{localStorage.setItem(VKEY,cur);history.replaceState(null,'','#'+cur)}catch(e){}
+var bl=document.getElementById('builder');bl.href=BUILDER;
+function upd(){a.href=ISO[cur];val.textContent=cur;h.textContent='Exon11 \u00b7 Windows 11 '+cur+' \u00b7 ISO';showMeta();try{localStorage.setItem(VKEY,cur);history.replaceState(null,'','#'+cur)}catch(e){}
 items.forEach(function(li){li.setAttribute('aria-selected',li.dataset.v===cur?'true':'false')})}
 function hl(i){act=(i+items.length)%items.length;items.forEach(function(li,j){li.classList.toggle('act',j===act)})}
 function open(){dd.classList.add('open');btn.setAttribute('aria-expanded','true');hl(items.findIndex(function(li){return li.dataset.v===cur}))}
@@ -234,7 +234,7 @@ upd();
 var $=function(i){return document.getElementById(i)},t=$('toast'),tm;
 function toast(m){t.textContent=m;t.classList.add('on');clearTimeout(tm);tm=setTimeout(function(){t.classList.remove('on')},2600)}
 /* download feedback */
-['iso','builder'].forEach(function(id){$(id).addEventListener('click',function(){var n=this.getAttribute('download');toast('Download started'+(n?': '+n:''))})});
+['iso','builder'].forEach(function(id){$(id).addEventListener('click',function(){toast('Opening SourceForge in a new tab')})});
 /* copy link to the selected version */
 $('share').addEventListener('click',function(){var u=location.href;
 function ok(){toast('Link copied')}
